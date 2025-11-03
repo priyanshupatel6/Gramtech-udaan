@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GramTech Udaan — Empowering Rural India Digitally</title>
+  <meta name="description" content="GramTech Udaan - Marketplace, training & community to digitally empower farmers, artisans & rural entrepreneurs." />
+  <meta name="keywords" content="GramTech Udaan, rural tech, marketplace, digital skills, farmers, artisans, India" />
+  <meta name="author" content="Priyanshu Patel / GramTech Udaan" />
+
+  <!-- Minimal reset + styles (mobile-first) -->
+  <style>
+    :root{
+      --accent:#2b7a4b;
+      --accent-2:#f0a500;
+      --muted:#666;
+      --bg:#fbfdf9;
+      --card:#ffffff;
+      --maxw:1100px;
+      --radius:12px;
+      --shadow: 0 6px 22px rgba(18,18,18,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #fbfff8, #f7faf6);
+      color:#13241b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8fd19e);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:var(--shadow)
+    }
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+    .cta{
+      background:var(--accent);
+      color:white;
+      padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;
+      box-shadow:0 6px 18px rgba(43,122,75,0.16);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:center;
+      margin-bottom:22px;
+    }
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .title{font-size:28px;font-weight:800;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 12px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+    }
+    .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+    .btn-primary{background:var(--accent);color:white}
+
+    /* Sections */
+    section{margin-bottom:18px}
+    h2{margin:0 0 12px;font-size:20px}
+    p.lead{margin:0 0 12px;color:var(--muted)}
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    .feature-list{display:grid;gap:10px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature .icon{width:46px;height:46px;border-radius:8px;background:#eef7ef;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);flex-shrink:0}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Marketplace cards */
+    .cards{display:grid;grid-template-columns:1fr;gap:12px}
+    .product{
+      display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfff8);
+      border:1px solid #ecf6ea;
+    }
+    .product img{width:120px;height:86px;object-fit:cover;border-radius:8px}
+    .product .meta{flex:1}
+    .tag{background:#f3f8f3;padding:6px 8px;border-radius:8px;font-size:13px;color:var(--accent-2);display:inline-block}
+
+    /* Testimonials / stories */
+    .stories{display:grid;grid-template-columns:1fr;gap:10px}
+    .story{padding:12px;border-radius:10px;background:#fffbe8;border:1px solid #fff6da}
+
+    /* Contact / form */
+    form{display:grid;gap:10px}
+    input,textarea,select{
+      padding:10px;border-radius:8px;border:1px solid #e6ebe6;font-size:14px
+    }
+    footer{margin-top:10px;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfff8);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+    /* responsive */
+    @media(min-width:780px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr 1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .stories{grid-template-columns:1fr 1fr}
+    }
+    /* small helper */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    a.link{color:var(--accent);font-weight:700}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef8f0;color:var(--accent);font-weight:700}
+    .chip{font-size:13px;padding:6px 10px;background:#fff;border-radius:999px;border:1px solid #eef6ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#home" aria-label="GramTech Udaan">
+        <div class="logo">Gᴛ</div>
+        <div>
+          <div style="font-weight:800">GramTech Udaan</div>
+          <div style="font-size:13px;color:var(--muted)">Empowering Rural India Digitally</div>
+        </div>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#market">Marketplace</a>
+        <a href="#learning">Learning Hub</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#join">Join Us</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="hero">
+      <div class="card">
+        <h1 class="title">GramTech Udaan</h1>
+        <p class="subtitle">“गाँव की शक्ति, तकनीक की उड़ान” — Connecting rural producers to markets, skills & mentors with simple digital tools in Hindi and local languages.</p>
+
+        <div class="hero-grid">
+          <p class="lead">A low-cost, high-impact rural-tech platform combining a marketplace (GramConnect), a Learning Hub (Udaan Skills), and community empowerment programs (GramImpact). Pilot-ready, Hindi-first, mobile-first.</p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="document.getElementById('market').scrollIntoView()">Explore Marketplace</button>
+            <button class="btn btn-outline" onclick="document.getElementById('learning').scrollIntoView()">View Learning Modules</button>
+            <a class="btn chip" href="#contact">Partner / CSR</a>
+          </div>
+
+          <div style="margin-top:10px" class="small">Pilot plan: Onboard 50–100 sellers in one district → expand to 10+ villages in year 1.</div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div class="badge">MVP Ready</div>
+            <div style="font-weight:700;margin-top:6px">Marketplace + Learning + Community</div>
+            <div class="muted" style="font-size:13px">No-code prototype & pilot plan included</div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 6px">Quick Stats (Demo)</h3>
+            <div class="small">Listings: <strong id="countListings">0</strong> • Learners: <strong id="countLearners">0</strong> • Partners: <strong>0</strong></div>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <a class="link" href="#market">Visit GramConnect</a>
+            <span style="flex:1"></span>
+            <a class="link" href="#join">Get Involved</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">About GramTech Udaan</h2>
+      <p class="lead">GramTech Udaan is a rural-tech social startup founded by <strong>Priyanshu Patel</strong>. Our mission is to create digitally-enabled livelihoods in villages by offering a marketplace for local products, bite-sized digital skill training, and community programs to support entrepreneurship — all in local languages and accessible on low-data mobile devices.</p>
+
+      <div class="two-col">
+        <div>
+          <h3>Vision & Mission</h3>
+          <p><strong>Vision:</strong> A Digitally Empowered Rural India.</p>
+          <p><strong>Mission:</strong> Connect rural talent, products and services to national markets through training, tech & trust.</p>
+        </div>
+
+        <div>
+          <h3>Core Workstreams</h3>
+          <ul class="small">
+            <li><strong>GramConnect:</strong> Marketplace for farmers & artisans</li>
+            <li><strong>Udaan Skills:</strong> Micro-learning in Hindi for digital literacy & entrepreneurship</li>
+            <li><strong>GramImpact:</strong> Community outreach, incubators & local partnerships</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section id="market" class="card" aria-labelledby="market-heading">
+      <h2 id="market-heading">GramConnect — Marketplace</h2>
+      <p class="lead">A simple, location-filtered marketplace where sellers (farmers, artisans, SHGs) can list products with images, price & contact. Buyers connect via WhatsApp or phone for order & negotiation — low friction, trust-first.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <input id="search" placeholder="Search products, village or category..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6ebe6" />
+        <select id="filter" style="padding:10px;border-radius:8px;border:1px solid #e6ebe6">
+          <option value="">All categories</option>
+          <option value="handicraft">Handicraft</option>
+          <option value="agri">Agriculture / Produce</option>
+          <option value="food">Food / Processed</option>
+        </select>
+        <button class="btn btn-primary" onclick="renderProducts()">Search</button>
+      </div>
+
+      <div class="cards" id="productList" aria-live="polite">
+        <!-- JS inserts demo products -->
+      </div>
+
+      <p class="small" style="margin-top:8px">Demo listings are for presentation. For a live marketplace use Firebase or a simple Google Sheet as backend (instructions below).</p>
+    </section>
+
+    <!-- LEARNING -->
+    <section id="learning" class="card" aria-labelledby="learning-heading">
+      <h2 id="learning-heading">Udaan Learning Hub</h2>
+      <p class="lead">Micro-modules in Hindi & local languages on: smartphone basics, digital payments, product photography & packaging, online selling basics, and entrepreneurship — delivered as short videos, WhatsApp micro-lessons & community workshops.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <input id="courseSearch" placeholder="Search modules (e.g., payments, photography)..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6ebe6" />
+        <button class="btn btn-outline" onclick="renderCourses()">Find</button>
+      </div>
+
+      <div class="cards" id="courseList">
+        <!-- JS inserts demo courses -->
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="card" aria-labelledby="community-heading">
+      <h2 id="community-heading">GramImpact — Community & Events</h2>
+      <p class="lead">Workshops, rural startup bootcamps, GramTech Innovation Challenges, and partnerships with NGOs and local panchayats to create local hubs for training and market access.</p>
+
+      <div class="stories" id="stories">
+        <!-- Demo success stories -->
+      </div>
+
+      <div style="margin-top:12px">
+        <h3 style="margin-bottom:6px">Pilot Plan</h3>
+        <ol class="small">
+          <li>Month 1: Field research & partner mapping in 1 district</li>
+          <li>Month 2–3: Build no-code MVP and onboard 50 sellers</li>
+          <li>Month 4–6: Run workshops & measure sales & learner outcomes</li>
+          <li>Month 7+: Expand to neighboring blocks and add logistics & payments</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- JOIN / CONTACT -->
+    <section id="join" class="card" aria-labelledby="join-heading">
+      <h2 id="join-heading">Join Us / Contact</h2>
+      <p class="lead">We welcome partnerships with NGOs, CSR teams, universities, and volunteers. Fill the form and we’ll reach out. For immediate partnership: WhatsApp <strong>+91 9XXXXXXXXX</strong> (replace with real number).</p>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:12px">
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <input id="name" required placeholder="Your name" />
+          <input id="org" placeholder="Organization (if any)" />
+          <input id="phone" placeholder="Phone / WhatsApp" />
+          <textarea id="message" required placeholder="How would you like to collaborate?" rows="4"></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <a class="btn btn-outline" href="mailto:hello@gramtechudaan.org?subject=Partnership%20Interest">Email Us</a>
+          </div>
+        </form>
+
+        <div>
+          <h4 style="margin:0 0 6px">Quick links</h4>
+          <div class="small">
+            <div>• Pilot proposal & pitch deck (available on request)</div>
+            <div>• How to onboard sellers: simple registration + WhatsApp verification</div>
+            <div>• Volunteer: Field trainers, content creators, local coordinators</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <div style="font-weight:800">GramTech Udaan</div>
+        <div class="small">Founded by Priyanshu Patel — Bridging technology & rural livelihoods</div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="small">© <span id="year"></span> GramTech Udaan</div>
+        <div style="width:2px;height:24px;background:#eef6ee;margin:0 8px"></div>
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#contact">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Demo data + client-side logic (no backend) -->
+  <script>
+    // Basic demo data (replace or connect to your backend)
+    const demoProducts = [
+      {
+        id:1,
+        title:"Handmade Bamboo Basket",
+        category:"handicraft",
+        price:"₹250",
+        village:"Dabra, Gwalior",
+        image:"https://via.placeholder.com/300x200?text=Bamboo+Basket",
+        contact:"+91 9XXXXXXXXX",
+        desc:"Eco-friendly, handwoven by women's SHG. Diameter 12 inches."
+      },
+      {
+        id:2,
+        title:"Organic Millet (Sorghum) - 5kg",
+        category:"agri",
+        price:"₹400",
+        village:"MITS Block, Gwalior",
+        image:"https://via.placeholder.com/300x200?text=Millet",
+        contact:"+91 9XXXXXXXXX",
+        desc:"Chemical-free millet from local farmer cooperative."
+      },
+      {
+        id:3,
+        title:"Amla Candy (Homemade) - 250g",
+        category:"food",
+        price:"₹120",
+        village:"Rural Cluster, MP",
+        image:"https://via.placeholder.com/300x200?text=Amla+Candy",
+        contact:"+91 9XXXXXXXXX",
+        desc:"Traditional recipe, low sugar, hand-packed."
+      }
+    ];
+
+    const demoCourses = [
+      {id:1, title:"Smartphone Basics (Hindi)", length:"10 min", type:"video", desc:"How to use smartphone & WhatsApp safely."},
+      {id:2, title:"Digital Payments & UPI", length:"12 min", type:"video", desc:"Set up UPI, receive payments and invoices."},
+      {id:3, title:"Product Photography on Mobile", length:"8 min", type:"micro-lesson", desc:"Make attractive photos for listings."},
+      {id:4, title:"Packaging & Branding Basics", length:"15 min", type:"workbook", desc:"Low-cost packaging tips for artisans."}
+    ];
+
+    const demoStories = [
+      {title:"Artisan group sold 50 baskets to city buyer", desc:"Our first pilot connected a women's SHG with an urban boutique. They learned product photos & negotiated price over WhatsApp."},
+      {title:"Farmer adopted digital payments", desc:"A millet farmer started receiving payments through UPI, eliminated middleman, increased margins."}
+    ];
+
+    // Utilities
+    function el(tag, cls){ const e=document.createElement(tag); if(cls) e.className=cls; return e; }
+
+    // Render products
+    function renderProducts(){
+      const q=document.getElementById('search').value.toLowerCase();
+      const cat=document.getElementById('filter').value;
+      const list=document.getElementById('productList');
+      list.innerHTML='';
+      const filtered = demoProducts.filter(p=>{
+        const txt=(p.title+" "+p.village+" "+p.category+" "+p.desc).toLowerCase();
+        return txt.includes(q) && (cat? p.category===cat : true);
+      });
+      if(filtered.length===0){
+        const no=el('div','card');
+        no.innerHTML='<div class="small muted">No listings found. You can onboard sellers by using "Join Us".</div>'
+        list.appendChild(no);
+      }
+      filtered.forEach(p=>{
+        const card = el('div','product');
+        const img = el('img'); img.src=p.image; img.alt=p.title;
+        const meta = el('div','meta');
+        meta.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+            <div>
+              <div style="font-weight:800">${p.title}</div>
+              <div class="small muted">${p.village} • ${p.category}</div>
+            </div>
+            <div style="text-align:right"><div class="tag">${p.price}</div></div>
+          </div>
+          <div class="small" style="margin-top:8px">${p.desc}</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <a class="btn btn-outline" href="https://wa.me/${p.contact.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp Seller</a>
+            <button class="btn" style="background:#fff;border:1px solid #eceff0" onclick="showDetails(${p.id})">View</button>
+          </div>`;
+        card.appendChild(img);
+        card.appendChild(meta);
+        list.appendChild(card);
+      });
+      document.getElementById('countListings').textContent = filtered.length;
+    }
+
+    function showDetails(id){
+      const p = demoProducts.find(x=>x.id===id);
+      if(!p) return alert('Not found');
+      alert(`${p.title}\n\nVillage: ${p.village}\nPrice: ${p.price}\nContact: ${p.contact}\n\n${p.desc}\n\nUse WhatsApp button to contact seller.`);
+    }
+
+    // Render courses
+    function renderCourses(){
+      const q=document.getElementById('courseSearch').value.toLowerCase();
+      const list=document.getElementById('courseList');
+      list.innerHTML='';
+      const filtered = demoCourses.filter(c=> (c.title+" "+c.desc).toLowerCase().includes(q) );
+      filtered.forEach(c=>{
+        const card = el('div','product');
+        const img = el('img'); img.src='https://via.placeholder.com/300x200?text=Course'; img.alt=c.title;
+        const meta = el('div','meta');
+        meta.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+            <div><div style="font-weight:800">${c.title}</div><div class="small muted">${c.type} • ${c.length}</div></div>
+            <div><div class="tag">Free</div></div>
+          </div>
+          <div class="small" style="margin-top:8px">${c.desc}</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a class="btn btn-primary" href="#" onclick="alert('This is a demo. Real content will link to WhatsApp micro-lessons or YouTube')">Open Module</a>
+            <button class="btn" style="background:#fff;border:1px solid #eceff0" onclick="enroll(${c.id})">Enroll</button>
+          </div>`;
+        card.appendChild(img); card.appendChild(meta);
+        list.appendChild(card);
+      });
+      document.getElementById('countLearners').textContent = Math.floor(Math.random()*120)+20;
+    }
+
+    function enroll(id){ alert('Enrollment recorded (demo). In production we capture phone & push course via WhatsApp.'); }
+
+    // Render stories
+    function renderStories(){
+      const elStories=document.getElementById('stories');
+      elStories.innerHTML='';
+      demoStories.forEach(s=>{
+        const card=el('div','story');
+        card.innerHTML = `<div style="font-weight:700">${s.title}</div><div class="small" style="margin-top:6px">${s.desc}</div>`;
+        elStories.appendChild(card);
+      });
+    }
+
+    // Contact form handler (demo)
+    function handleContact(e){
+      e.preventDefault();
+      const data = {
+        name:document.getElementById('name').value,
+        org:document.getElementById('org').value,
+        phone:document.getElementById('phone').value,
+        message:document.getElementById('message').value
+      };
+      // In real app: POST to API (Firebase function / Airtable). Here we simulate:
+      alert('Thank you, '+data.name+'. We received your message (demo). We will contact you soon.');
+      e.target.reset();
+    }
+
+    // boot
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    renderCourses();
+    renderStories();
+  </script>
+</body>
+</html>
